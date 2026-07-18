@@ -3,6 +3,7 @@ import { useState } from "react";
 import Home from "./pages/home";
 import MovieDetail from "./pages/MovieDetail";
 import Favorites from "./pages/Favorites";
+import Navbar from "./components/Navbar";
 
 function App() {
   const [favorites, setFavorites] = useState([]);
@@ -12,7 +13,7 @@ function App() {
       (fav) => fav.id === movie.id
     );
 
-    if(alreadyFavorite) {
+    if (alreadyFavorite) {
       setFavorites(
         favorites.filter((fav) => fav.id !== movie.id)
       );
@@ -28,32 +29,42 @@ function App() {
   }
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <Home
-            toggleFavorite={toggleFavorite}
-            isFavorite={isFavorite}
-          />
-        }
-      />
+    <>
+      <Navbar favoriteCount={favorites.length} />
 
-      <Route
-        path="/movie/:id"
-        element={
-          <MovieDetail
-            favorites={favorites}
-            setFavorites={setFavorites}
-          />
-        }
-      />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              toggleFavorite={toggleFavorite}
+              isFavorite={isFavorite}
+            />
+          }
+        />
 
-      <Route
-        path="/favorites"
-        element={<Favorites favorites={favorites} />}
-      />
-    </Routes>
+        <Route
+          path="/movie/:id"
+          element={
+            <MovieDetail
+              favorites={favorites}
+              setFavorites={setFavorites}
+            />
+          }
+        />
+
+        <Route
+          path="/favorites"
+          element={
+            <Favorites
+              favorites={favorites}
+              toggleFavorite={toggleFavorite}
+              isFavorite={isFavorite}
+            />
+          }
+        />
+      </Routes>
+    </>
   );
 }
 
